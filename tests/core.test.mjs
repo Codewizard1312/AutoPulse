@@ -1,0 +1,14 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {fuelIntervals,serviceStatus,health,costEstimate,valuation,parseCsv} from '../lib/core.mjs';
+const v={id:'v',odometer:13000,intervalKm:10000,intervalMonths:12};
+test('partial refills accumulate across full tanks',()=>{const r=fuelIntervals([{odometer:1000,litres:30,full:true},{odometer:1200,litres:10,full:false},{odometer:1500,litres:15,full:true}]);assert.equal(r.length,1);assert.equal(r[0].mileage,20)});
+test('incomplete fill has no mileage',()=>assert.deepEqual(fuelIntervals([{odometer:1,litres:20,full:false},{odometer:2,litres:5,full:true}]),[]));
+test('no service history is unknown',()=>assert.equal(serviceStatus(v,[]).score,null));
+test('overdue schedule',()=>assert.equal(serviceStatus(v,[{vehicleId:'v',date:'2025-01-01',odometer:2000}],new Date('2025-06-01')).status,'Overdue'));
+test('unknown coverage does not equal health',()=>{const r=health(v,[],[],[]);assert.equal(r.coverage,0);assert.equal(r.score,null)});
+test('critical tyre warning overrides score',()=>assert.equal(health(v,[],[{vehicleId:'v',condition:'Bulge'}],[]).critical,true));
+test('critical warning override',()=>assert.equal(health(v,[],[],[{vehicleId:'v',symbol:'Engine oil pressure',severity:'Critical'}]).critical,true));
+test('estimate math and input bounds',()=>{assert.equal(costEstimate(1000,500,18).total,1770);assert.throws(()=>costEstimate(-1,0,18))});
+test('valuation scenario',()=>assert.equal(valuation(100000,2,10,1),81000));
+test('CSV validation',()=>{assert.deepEqual(parseCsv('rpm,speed\n1000,0'),[{rpm:'1000',speed:'0'}]);assert.throws(()=>parseCsv('rpm,speed\n1000'))});
+test('critical tyre remains when another position is inspected',()=>assert.equal(health(v,[],[{vehicleId:'v',position:'Front left',condition:'Bulge'},{vehicleId:'v',position:'Rear right',condition:'No visible damage'}],[]).critical,true));

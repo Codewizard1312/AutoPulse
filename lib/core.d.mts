@@ -1,0 +1,9 @@
+export function money(n:number):string;
+export function km(n:number):string;
+export function fuelIntervals(logs:any[]):any[];
+export function serviceStatus(vehicle:any,services:any[],now?:Date):any;
+export function health(vehicle:any,services:any[],tyres:any[],warnings:any[]):any;
+export function costEstimate(parts:number,labor:number,tax:number):any;
+export function valuation(original:number,age:number,annual:number,condition:number):number;
+export function parseCsv(text:string):Record<string,string>[];
+export const warningReference:{symbol:string;severity:string;meaning:string;action:string}[];

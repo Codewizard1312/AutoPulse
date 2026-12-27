@@ -1,0 +1,79 @@
+{
+  "dataset": "UCI AI4I 2020 synthetic industrial benchmark, DOI 10.24432/C5HS5C",
+  "license": "CC BY 4.0",
+  "road_vehicle_validity": false,
+  "split": {
+    "train": 6000,
+    "validation": 2000,
+    "held_out_test": 2000
+  },
+  "selected_model": "gradient_boosting",
+  "validation": {
+    "logistic": {
+      "balanced_accuracy": 0.8245493849713799,
+      "f1": 0.24295010845986983,
+      "average_precision": 0.3680167923558006,
+      "roc_auc": 0.8788210936548533,
+      "confusion_matrix": [
+        [
+          1595,
+          337
+        ],
+        [
+          12,
+          56
+        ]
+      ]
+    },
+    "random_forest": {
+      "balanced_accuracy": 0.8228595786140542,
+      "f1": 0.625,
+      "average_precision": 0.666337760480858,
+      "roc_auc": 0.9649783826574108,
+      "confusion_matrix": [
+        [
+          1901,
+          31
+        ],
+        [
+          23,
+          45
+        ]
+      ]
+    },
+    "gradient_boosting": {
+      "balanced_accuracy": 0.8367890634514675,
+      "f1": 0.6308724832214765,
+      "average_precision": 0.7190118228854738,
+      "roc_auc": 0.9752618438679821,
+      "confusion_matrix": [
+        [
+          1898,
+          34
+        ],
+        [
+          21,
+          47
+        ]
+      ]
+    }
+  },
+  "held_out_test": {
+    "balanced_accuracy": 0.8827183047131897,
+    "f1": 0.7162162162162162,
+    "average_precision": 0.8329413261115051,
+    "roc_auc": 0.9690582754841067,
+    "confusion_matrix": [
+      [
+        1905,
+        27
+      ],
+      [
+        15,
+        53
+      ]
+    ]
+  },
+  "excluded_features": "IDs and component failure labels (target leakage)",
+  "warning": "Random stratified benchmark split; not field validation nor a road vehicle failure predictor."
+}
