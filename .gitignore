@@ -6,3 +6,6 @@ out/
 __pycache__/
 *.pyc
 *.joblib
+
+/public/ocr/
+/tsconfig.tsbuildinfo

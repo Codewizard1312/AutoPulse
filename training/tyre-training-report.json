@@ -1,0 +1,84 @@
+{
+  "method": "L2 logistic regression on dark-ridge texture summaries",
+  "source": "2 synthetic generated contact sheets; 6 panels each",
+  "sourcePanels": 12,
+  "trainingVariants": 60,
+  "protocol": "Leave-one-panel-out; each panel and all its variants excluded together. Panels from each sheet are related; not a statistically independent or real-world benchmark.",
+  "crossValidation": [
+    {
+      "group": "0-0-0",
+      "label": 0,
+      "score": 0.7961,
+      "predicted": 1
+    },
+    {
+      "group": "0-0-1",
+      "label": 0,
+      "score": 0.0331,
+      "predicted": 0
+    },
+    {
+      "group": "0-0-2",
+      "label": 0,
+      "score": 0.0747,
+      "predicted": 0
+    },
+    {
+      "group": "0-1-0",
+      "label": 0,
+      "score": 0.0026,
+      "predicted": 0
+    },
+    {
+      "group": "0-1-1",
+      "label": 0,
+      "score": 0.8889,
+      "predicted": 1
+    },
+    {
+      "group": "0-1-2",
+      "label": 0,
+      "score": 0.1795,
+      "predicted": 0
+    },
+    {
+      "group": "1-0-0",
+      "label": 1,
+      "score": 0.8042,
+      "predicted": 1
+    },
+    {
+      "group": "1-0-1",
+      "label": 1,
+      "score": 0.0748,
+      "predicted": 0
+    },
+    {
+      "group": "1-0-2",
+      "label": 1,
+      "score": 0.9234,
+      "predicted": 1
+    },
+    {
+      "group": "1-1-0",
+      "label": 1,
+      "score": 0.7742,
+      "predicted": 1
+    },
+    {
+      "group": "1-1-1",
+      "label": 1,
+      "score": 0.6962,
+      "predicted": 1
+    },
+    {
+      "group": "1-1-2",
+      "label": 1,
+      "score": 0.939,
+      "predicted": 1
+    }
+  ],
+  "correct": 9,
+  "total": 12,
+  "limitations": "Synthetic and narrow domain; no road-vehicle accuracy, bulge, internal damage, tread or pressure claims."
+}
